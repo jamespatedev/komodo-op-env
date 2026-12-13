@@ -8,6 +8,6 @@ require (
 )
 
 require (
-	github.com/sirupsen/logrus v1.10.1 // indirect
-	golang.org/x/sys v0.44.0 // indirect
+	github.com/sirupsen/logrus v1.10.2 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 )

@@ -10,8 +10,8 @@ COPY *.go ./
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath -ldflags "-s -w -X main.version=$VERSION" -o /out/komodo-op-env .
 
-# 1password/op:2 (Debian, op at /usr/local/bin/op, runs as opuser, uid 999).
-FROM 1password/op:2@sha256:8e751969bdf5aa4e809486b1c49f5aff7ef342e0e4eabe7abbfc233c22543524
+# 1password/op:2.43.0 (Debian, op at /usr/local/bin/op, runs as opuser, uid 999).
+FROM 1password/op:2.43.0@sha256:8e751969bdf5aa4e809486b1c49f5aff7ef342e0e4eabe7abbfc233c22543524
 COPY --from=build /out/komodo-op-env /usr/local/bin/komodo-op-env
 WORKDIR /work
 USER opuser
